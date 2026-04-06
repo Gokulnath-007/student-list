@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Placement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Student Placement List</h2>
+
+<input id="name" placeholder="Enter Name">
+<input id="company" placeholder="Enter Company">
+<button onclick="addStudent()">Add</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Company</th>
+        </tr>
+    </thead>
+    <tbody id="list"></tbody>
+</table>
+
+<script>
+async function loadStudents() {
+    let res = await fetch('http://localhost:3000/students');
+    let data = await res.json();
+
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    data.forEach(s => {
+        let row = `<tr>
+                    <td>${s.name}</td>
+                    <td>${s.company}</td>
+                  </tr>`;
+        list.innerHTML += row;
+    });
+}
+
+async function addStudent() {
+    let name = document.getElementById("name").value;
+    let company = document.getElementById("company").value;
+    
+    await fetch('http://localhost:3000/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, company })
+    });
+    
+    document.getElementById("name").value = "";
+    document.getElementById("company").value = "";
+    loadStudents();
+}
+
+loadStudents();
+</script>
+
+</body>
+
+</html>

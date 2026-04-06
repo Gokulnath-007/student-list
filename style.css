@@ -1,0 +1,60 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+/* Button */
+button {
+    padding: 10px 15px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+/* Table styling */
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 60%;
+    background: white;
+}
+
+/* Table header */
+th {
+    background: black;
+    color: white;
+    padding: 10px;
+}
+
+/* Table cells */
+td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* ✅ Odd rows */
+tr:nth-child(odd) {
+    background: #e6ffe6;
+}
+
+/* ✅ Even rows */
+tr:nth-child(even) {
+    background: #e6f0ff;
+}
